@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Teammate Finder</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+            text-align: center;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            width: 400px;
+            margin: auto;
+            margin-top: 50px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+        input {
+            width: 90%;
+            padding: 8px;
+            margin: 5px;
+        }
+        button {
+            padding: 10px;
+            background: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        #output {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Project Teammate Finder</h2>
+    
+    <input type="text" id="name" placeholder="Enter Name"><br>
+    <input type="text" id="skills" placeholder="Enter Skills (e.g. Java, AI, Design)"><br>
+    <input type="text" id="interest" placeholder="Project Interest"><br>
+    
+    <button onclick="addStudent()">Add Student</button>
+    <button onclick="findTeam()">Find Teammates</button>
+
+    <div id="output"></div>
+</div>
+
+<script>
+    let students = [];
+
+    function addStudent() {
+        let name = document.getElementById("name").value;
+        let skills = document.getElementById("skills").value;
+        let interest = document.getElementById("interest").value;
+
+        students.push({name, skills, interest});
+        alert("Student Added!");
+    }
+
+    function findTeam() {
+        let output = document.getElementById("output");
+        output.innerHTML = "<h3>Suggested Teams:</h3>";
+
+        for (let i = 0; i < students.length; i++) {
+            for (let j = i + 1; j < students.length; j++) {
+                if (students[i].interest === students[j].interest) {
+                    output.innerHTML += students[i].name + " + " + students[j].name + "<br>";
+                }
+            }
+        }
+    }
+</script>
+
+</body>
